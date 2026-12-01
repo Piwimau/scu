@@ -76,8 +76,7 @@ SCU_API ScuStack* scu_stack_new_with_capacity_impl(
             SCU_DELETE(stack, stack->allocator);
             return nullptr;
         }
-    }
-    else {
+    } else {
         stack->data = nullptr;
     }
     return stack;
@@ -105,8 +104,7 @@ SCU_API ScuStack* scu_stack_clone(const ScuStack* stack) {
             return nullptr;
         }
         scu_memcpy(clone->data, stack->data, clone->elemSize * clone->count);
-    }
-    else {
+    } else {
         clone->data = nullptr;
     }
     return clone;
@@ -233,8 +231,7 @@ SCU_API ScuError scu_stack_trim_excess(ScuStack* stack) {
             );
             stack->data = nullptr;
             stack->capacity = 0;
-        }
-        else {
+        } else {
             byte* newData = scu_resize_or_move(
                 stack->data,
                 stack->elemSize * stack->capacity,
@@ -310,6 +307,6 @@ SCU_API void* scu_stack_iterator_deref(const ScuStackIterator* iterator) {
     SCU_ASSERT(iterator);
     const ScuStack* stack = iterator->stack;
     isize index = iterator->index;
-    SCU_ASSERT(index >= 0 && index < stack->count);
+    SCU_ASSERT((index >= 0) && (index < stack->count));
     return stack->data + stack->elemSize * index;
 }

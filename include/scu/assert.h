@@ -111,8 +111,7 @@ SCU_API void scu_assert_fail(
                 )                                                              \
                 scu_assert_fail(#expr, __FILE__, __LINE__, __func__, nullptr); \
             }                                                                  \
-        }                                                                      \
-        while (false)
+        } while (false)
 #endif
 
 #endif

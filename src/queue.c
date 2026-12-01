@@ -81,8 +81,7 @@ SCU_API ScuQueue* scu_queue_new_with_capacity_impl(
             SCU_DELETE(queue, queue->allocator);
             return nullptr;
         }
-    }
-    else {
+    } else {
         queue->elems = nullptr;
     }
     return queue;
@@ -128,8 +127,7 @@ SCU_API ScuQueue* scu_queue_clone(const ScuQueue* queue) {
         }
         clone->head = 0;
         clone->tail = queue->count % clone->capacity;
-    }
-    else {
+    } else {
         clone->elems = nullptr;
         clone->head = 0;
         clone->tail = 0;
@@ -283,8 +281,7 @@ SCU_API ScuError scu_queue_trim_excess(ScuQueue* queue) {
             queue->capacity = 0;
             queue->head = 0;
             queue->tail = 0;
-        }
-        else {
+        } else {
             isize newCapacity = queue->count;
             byte* newElems = scu_allocate(
                 queue->elemSize * newCapacity,
@@ -384,7 +381,7 @@ SCU_API void* scu_queue_iterator_deref(const ScuQueueIterator* iterator) {
     SCU_ASSERT(iterator);
     const ScuQueue* queue = iterator->queue;
     isize index = iterator->index;
-    SCU_ASSERT(index >= 0 && index < queue->count);
+    SCU_ASSERT((index >= 0) && (index < queue->count));
     index = (queue->head + index) % queue->capacity;
     return queue->elems + queue->elemSize * index;
 }

@@ -108,8 +108,7 @@ SCU_API ScuPrioQueue* scu_prio_queue_new_with_capacity_impl(
             SCU_DELETE(prioQueue, prioQueue->allocator);
             return nullptr;
         }
-    }
-    else {
+    } else {
         prioQueue->nodes = nullptr;
     }
     return prioQueue;
@@ -145,8 +144,7 @@ SCU_API ScuPrioQueue* scu_prio_queue_clone(const ScuPrioQueue* prioQueue) {
             prioQueue->nodes,
             clone->nodeSize * clone->count
         );
-    }
-    else {
+    } else {
         clone->nodes = nullptr;
     }
     return clone;
@@ -198,7 +196,7 @@ SCU_API ScuError scu_prio_queue_ensure_capacity(
  */
 static inline byte* scu_node_prio(const ScuPrioQueue* prioQueue, isize index) {
     SCU_ASSERT(prioQueue);
-    SCU_ASSERT(index >= 0 && index < prioQueue->capacity);
+    SCU_ASSERT((index >= 0) && (index < prioQueue->capacity));
     return prioQueue->nodes + index * prioQueue->nodeSize;
 }
 
@@ -211,7 +209,7 @@ static inline byte* scu_node_prio(const ScuPrioQueue* prioQueue, isize index) {
  */
 static inline byte* scu_node_elem(const ScuPrioQueue* prioQueue, isize index) {
     SCU_ASSERT(prioQueue);
-    SCU_ASSERT(index >= 0 && index < prioQueue->capacity);
+    SCU_ASSERT((index >= 0) && (index < prioQueue->capacity));
     return prioQueue->nodes + index * prioQueue->nodeSize
         + prioQueue->elemOffset;
 }
@@ -356,8 +354,7 @@ SCU_API ScuError scu_prio_queue_trim_excess(ScuPrioQueue* prioQueue) {
             );
             prioQueue->nodes = nullptr;
             prioQueue->capacity = 0;
-        }
-        else {
+        } else {
             isize newCapacity = prioQueue->count;
             byte* newNodes = scu_resize_or_move(
                 prioQueue->nodes,
@@ -438,7 +435,7 @@ SCU_API ScuPrioQueueEntry scu_prio_queue_iterator_deref(
     SCU_ASSERT(iterator);
     const ScuPrioQueue* prioQueue = iterator->prioQueue;
     isize index = iterator->index;
-    SCU_ASSERT(index >= 0 && index < prioQueue->count);
+    SCU_ASSERT((index >= 0) && (index < prioQueue->count));
     return (ScuPrioQueueEntry) {
         .elem = scu_node_elem(prioQueue, index),
         .prio = scu_node_prio(prioQueue, index)

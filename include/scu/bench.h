@@ -314,8 +314,7 @@ SCU_API void scu_bench_context_advance(ScuBenchContext* context);
  * }
  * if (result.error != SCU_ERROR_NONE) {
  *     // Handle the error...
- * }
- * else {
+ * } else {
  *     // Use result.wallNs and result.cpuNs...
  * }
  * ```
@@ -369,8 +368,7 @@ SCU_API void scu_bench_context_advance(ScuBenchContext* context);
  * }
  * if (result.error != SCU_ERROR_NONE) {
  *     // Handle the error...
- * }
- * else {
+ * } else {
  *     // Use result.wall, result.cpu, and result.iterations...
  * }
  * ```

@@ -25,8 +25,7 @@ int main() {
         i32* frequency;
         if (scu_hash_map_try_get(frequencies, language, &frequency)) {
             (*frequency)++;
-        }
-        else {
+        } else {
             scu_hash_map_add(frequencies, language, &(i32) { 1 });
         }
     }
