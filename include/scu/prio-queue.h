@@ -101,9 +101,9 @@ SCU_API ScuPrioQueue* scu_prio_queue_new_impl(
  * `scu_prio_queue_delete()` when it is no longer needed.
  *
  * @note This function is an implementation detail and not intended to be used
- * directly. Use the `scu_prio_queue_new_with_capacity()` macro instead.
+ * directly. Use the `scu_prio_queue_with_capacity()` macro instead.
  */
-SCU_API ScuPrioQueue* scu_prio_queue_new_with_capacity_impl(
+SCU_API ScuPrioQueue* scu_prio_queue_with_capacity_impl(
     Scuisize elemSize,
     Scuisize prioSize,
     Scuisize capacity,
@@ -128,14 +128,14 @@ SCU_API ScuPrioQueue* scu_prio_queue_new_with_capacity_impl(
  * @note The last argument is optional and specifies the allocator to use. If
  * omitted, the default allocator will be used.
  */
-#define scu_prio_queue_new_with_capacity(     \
+#define scu_prio_queue_with_capacity(         \
     elemType,                                 \
     prioType,                                 \
     capacity,                                 \
     prioCmpFunc,                              \
     ...                                       \
 )                                             \
-    scu_prio_queue_new_with_capacity_impl(    \
+    scu_prio_queue_with_capacity_impl(        \
         SCU_SIZEOF(elemType),                 \
         SCU_SIZEOF(prioType),                 \
         (capacity),                           \

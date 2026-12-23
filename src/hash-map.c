@@ -105,7 +105,7 @@ SCU_API ScuHashMap* scu_hash_map_new_impl(
     ScuEqualFunc* valueEqualFunc,
     ScuAllocator* allocator
 ) {
-    return scu_hash_map_new_with_capacity_impl(
+    return scu_hash_map_with_capacity_impl(
         keySize,
         valueSize,
         SCU_DEFAULT_CAPACITY,
@@ -116,7 +116,7 @@ SCU_API ScuHashMap* scu_hash_map_new_impl(
     );
 }
 
-SCU_API ScuHashMap* scu_hash_map_new_with_capacity_impl(
+SCU_API ScuHashMap* scu_hash_map_with_capacity_impl(
     isize keySize,
     isize valueSize,
     isize capacity,

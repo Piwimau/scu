@@ -42,14 +42,14 @@ static constexpr isize SCU_DEFAULT_CAPACITY = 8;
 static constexpr isize SCU_GROWTH_FACTOR = 2;
 
 SCU_API void* scu_list_new_impl(isize elemSize, ScuAllocator* allocator) {
-    return scu_list_new_with_capacity_impl(
+    return scu_list_with_capacity_impl(
         elemSize,
         SCU_DEFAULT_CAPACITY,
         allocator
     );
 }
 
-SCU_API void* scu_list_new_with_capacity_impl(
+SCU_API void* scu_list_with_capacity_impl(
     isize elemSize,
     isize capacity,
     ScuAllocator* allocator

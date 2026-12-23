@@ -120,9 +120,9 @@ SCU_API ScuHashMap* scu_hash_map_new_impl(
  * `scu_hash_map_delete()` when it is no longer needed.
  *
  * @note This function is an implementation detail and not intended to be used
- * directly. Use the `scu_hash_map_new_with_capacity()` macro instead.
+ * directly. Use the `scu_hash_map_with_capacity()` macro instead.
  */
-SCU_API ScuHashMap* scu_hash_map_new_with_capacity_impl(
+SCU_API ScuHashMap* scu_hash_map_with_capacity_impl(
     Scuisize keySize,
     Scuisize valueSize,
     Scuisize capacity,
@@ -152,7 +152,7 @@ SCU_API ScuHashMap* scu_hash_map_new_with_capacity_impl(
  * @note The last argument is optional and specifies the allocator to use. If
  * omitted, the default allocator will be used.
  */
-#define scu_hash_map_new_with_capacity(       \
+#define scu_hash_map_with_capacity(           \
     keyType,                                  \
     valueType,                                \
     capacity,                                 \
@@ -161,7 +161,7 @@ SCU_API ScuHashMap* scu_hash_map_new_with_capacity_impl(
     valueEqualFunc,                           \
     ...                                       \
 )                                             \
-    scu_hash_map_new_with_capacity_impl(      \
+    scu_hash_map_with_capacity_impl(          \
         SCU_SIZEOF(keyType),                  \
         SCU_SIZEOF(valueType),                \
         (capacity),                           \

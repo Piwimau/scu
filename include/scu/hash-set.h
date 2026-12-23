@@ -91,9 +91,9 @@ SCU_API ScuHashSet* scu_hash_set_new_impl(
  * `scu_hash_set_delete()` when it is no longer needed.
  *
  * @note This function is an implementation detail and not intended to be used
- * directly. Use the `scu_hash_set_new_with_capacity()` macro instead.
+ * directly. Use the `scu_hash_set_with_capacity()` macro instead.
  */
-SCU_API ScuHashSet* scu_hash_set_new_with_capacity_impl(
+SCU_API ScuHashSet* scu_hash_set_with_capacity_impl(
     Scuisize elemSize,
     Scuisize capacity,
     ScuHashFunc* hashFunc,
@@ -118,14 +118,14 @@ SCU_API ScuHashSet* scu_hash_set_new_with_capacity_impl(
  * @note The last argument is optional and specifies the allocator to use. If
  * omitted, the default allocator will be used.
  */
-#define scu_hash_set_new_with_capacity(       \
+#define scu_hash_set_with_capacity(           \
     elemType,                                 \
     capacity,                                 \
     hashFunc,                                 \
     equalFunc,                                \
     ...                                       \
 )                                             \
-    scu_hash_set_new_with_capacity_impl(      \
+    scu_hash_set_with_capacity_impl(          \
         SCU_SIZEOF(elemType),                 \
         (capacity),                           \
         (hashFunc),                           \

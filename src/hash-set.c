@@ -92,7 +92,7 @@ SCU_API ScuHashSet* scu_hash_set_new_impl(
     ScuEqualFunc* equalFunc,
     ScuAllocator* allocator
 ) {
-    return scu_hash_set_new_with_capacity_impl(
+    return scu_hash_set_with_capacity_impl(
         elemSize,
         SCU_DEFAULT_CAPACITY,
         hashFunc,
@@ -101,7 +101,7 @@ SCU_API ScuHashSet* scu_hash_set_new_impl(
     );
 }
 
-SCU_API ScuHashSet* scu_hash_set_new_with_capacity_impl(
+SCU_API ScuHashSet* scu_hash_set_with_capacity_impl(
     isize elemSize,
     isize capacity,
     ScuHashFunc* hashFunc,

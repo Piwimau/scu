@@ -55,9 +55,9 @@ SCU_API void* scu_list_new_impl(Scuisize elemSize, ScuAllocator* allocator);
  * `scu_list_delete()` when it is no longer needed.
  *
  * @note This function is an implementation detail and not intended to be used
- * directly. Use the `scu_list_new_with_capacity()` macro instead.
+ * directly. Use the `scu_list_with_capacity()` macro instead.
  */
-SCU_API void* scu_list_new_with_capacity_impl(
+SCU_API void* scu_list_with_capacity_impl(
     Scuisize elemSize,
     Scuisize capacity,
     ScuAllocator* allocator
@@ -77,11 +77,11 @@ SCU_API void* scu_list_new_with_capacity_impl(
  * @note The last argument is optional and specifies the allocator to use. If
  * omitted, the default allocator will be used.
  */
-#define scu_list_new_with_capacity(elemType, capacity, ...) \
-    scu_list_new_with_capacity_impl(                        \
-        SCU_SIZEOF(elemType),                               \
-        (capacity),                                         \
-        SCU_ALLOCATOR_OR_DEFAULT(__VA_ARGS__)               \
+#define scu_list_with_capacity(elemType, capacity, ...) \
+    scu_list_with_capacity_impl(                        \
+        SCU_SIZEOF(elemType),                           \
+        (capacity),                                     \
+        SCU_ALLOCATOR_OR_DEFAULT(__VA_ARGS__)           \
     )
 
 /**

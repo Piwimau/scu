@@ -59,7 +59,7 @@ SCU_API ScuPrioQueue* scu_prio_queue_new_impl(
     ScuCompareFunc* prioCmpFunc,
     ScuAllocator* allocator
 ) {
-    return scu_prio_queue_new_with_capacity_impl(
+    return scu_prio_queue_with_capacity_impl(
         elemSize,
         prioSize,
         SCU_DEFAULT_CAPACITY,
@@ -68,7 +68,7 @@ SCU_API ScuPrioQueue* scu_prio_queue_new_impl(
     );
 }
 
-SCU_API ScuPrioQueue* scu_prio_queue_new_with_capacity_impl(
+SCU_API ScuPrioQueue* scu_prio_queue_with_capacity_impl(
     isize elemSize,
     isize prioSize,
     isize capacity,
