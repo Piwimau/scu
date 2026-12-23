@@ -41,17 +41,17 @@ int main() {
 
 ## Table of Contents <!-- omit in toc -->
 
-* [Motivation and Design Goals](#motivation-and-design-goals)
-* [Overview](#overview)
-* [Common Conventions](#common-conventions)
-  * [Naming](#naming)
-  * [Signed Integers](#signed-integers)
-  * [Preconditions, Programming Errors and Error Handling](#preconditions-programming-errors-and-error-handling)
-  * [Memory Management and Ownership](#memory-management-and-ownership)
-  * [Thread Safety](#thread-safety)
-* [Usage](#usage)
-* [Contributing](#contributing)
-* [License](#license)
+- [Motivation and Design Goals](#motivation-and-design-goals)
+- [Overview](#overview)
+- [Common Conventions](#common-conventions)
+  - [Naming](#naming)
+  - [Signed Integers](#signed-integers)
+  - [Preconditions, Programming Errors and Error Handling](#preconditions-programming-errors-and-error-handling)
+  - [Memory Management and Ownership](#memory-management-and-ownership)
+  - [Thread Safety](#thread-safety)
+- [Usage](#usage)
+- [Contributing](#contributing)
+- [License](#license)
 
 ## Motivation and Design Goals
 
@@ -70,7 +70,7 @@ wrapping and composing the C standard library functions.
 
 The overall design goals of SCU can be summarized as follows:
 
-* **Simplicity**: The library should be pleasant to use, not requiring users to
+- **Simplicity**: The library should be pleasant to use, not requiring users to
   jump through hoops to accomplish common tasks. Most importantly, it should
   pick good defaults and feature a consistent, predictable API, such that users
   can easily guess how other parts of the library work without needing to read
@@ -79,14 +79,14 @@ The overall design goals of SCU can be summarized as follows:
   SCU should have ideally no to minimal external or platform-specific
   dependencies, which reduce the portability and usefulness of the library.
 
-* **Efficiency**: The library should be reasonably efficient, although I'm
+- **Efficiency**: The library should be reasonably efficient, although I'm
   certainly not claiming to be a performance expert. That said, I do try to be
   mindful of efficiency during the design and implementation, and I do make an
   effort to avoid unnecessary computations and memory allocations where
   sensible. Additionally, I try to keep the code simple and straightforward to
   enable better compiler optimizations.
 
-* **Composability**: The utilities and data structures provided by the library
+- **Composability**: The utilities and data structures provided by the library
   should be composable and work well together. In particular, the individual
   modules should not have wildly different APIs or conventions that make it
   difficult to combine them for a higher-level, more complex task.
@@ -112,7 +112,7 @@ To give you a better idea of what SCU has to offer, here is a brief overview of
 all modules and a one-sentence description of their contents:
 
 | Module         | Contents                                                                                                                                 |
-|----------------|------------------------------------------------------------------------------------------------------------------------------------------|
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | `api.h`        | `SCU_API` macro for controlling the symbol visibility.                                                                                   |
 | `array.h`      | Utilities for arrays, including the ubiquitous `SCU_COUNTOF()` and `SCU_ARRAY_FOREACH()` macros.                                         |
 | `assert.h`     | Macros for compile-time and runtime assertions.                                                                                          |
@@ -343,7 +343,7 @@ If your platform and compiler meet the requirements described above, you can
 build SCU from source. The library uses [Meson](https://mesonbuild.com/) as its
 build system, so the first step is to configure the build process:
 
-```shell
+```sh
 meson setup build
 ```
 
@@ -351,7 +351,7 @@ By default, this will configure the build process to build an unoptimized debug
 version of the library. If you want to build an optimized release version
 instead, pass the option `--buildtype=release`:
 
-```shell
+```sh
 meson setup build --buildtype=release
 ```
 
@@ -364,13 +364,13 @@ meson setup build --buildtype=release
 
 The next step is to compile the library:
 
-```shell
+```sh
 meson compile -C build
 ```
 
 Finally, you can install the library and its headers to your system:
 
-```shell
+```sh
 meson install -C build
 ```
 
